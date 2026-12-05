@@ -91,7 +91,10 @@ export default function Pricing() {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
 
   const formatPrice = (price: number) =>
-    `₦${price.toLocaleString("en-NG")}`;
+  `₦${price.toLocaleString("en-NG", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  })}`;
 
   return (
     <main className="pricing-page section-padding">
@@ -140,9 +143,9 @@ export default function Pricing() {
         <div className="pricing-grid">
           {plans.map((plan) => {
             const price =
-              billing === "monthly"
-                ? plan.monthly
-                : plan.annual / 12;
+  billing === "monthly" ?
+  plan.monthly :
+  Math.round(plan.annual / 12);
 
             const annualSavings =
               plan.monthly * 12 - plan.annual;
